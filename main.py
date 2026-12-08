@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""BTC Tomorrow: Sharpest Price Call Wins — writes the 9 December BTC call."""
+"""BTC Tomorrow v2: Powell press-conference squeeze call for 9 December."""
 
-ENTRY = (
-    "Bitcoin rallies to $50,000 on 9 December as the Fed's 25bp hike, priced at 99%, "
-    "lands at 19:00 GMT with no hawkish dot-plot surprise, squeezing shorts out of "
-    "the oversold $40,875 washout. "
+from pathlib import Path
+
+CALL = (
+    "Bitcoin rallies to $50,000 on 9 December as Powell's 19:30 GMT press conference "
+    "confirms the 25bp hike, priced at 99%, with no hawkish dot-plot surprise, "
+    "igniting a short squeeze out of the $4.5B liquidation flush. "
     "Invalidated by a daily close below $45,000."
 )
 
 
 def main():
-    import os
-
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(CALL, encoding="utf-8")
 
 
 if __name__ == "__main__":
